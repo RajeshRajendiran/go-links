@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>go links</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="masthead">
+      <p class="eyebrow">internal tools</p>
+      <h1>go links</h1>
+      <p class="lede">Short, memorable names for long internal URLs. Type <span class="mono">go/oncall</span> in your browser and land on the right page.</p>
+    </header>
+
+    <section aria-labelledby="create-heading" class="panel">
+      <h2 id="create-heading">Create a shortcut</h2>
+      <form id="create-form" novalidate>
+        <div class="field">
+          <label for="slug">Name</label>
+          <div class="slug-input">
+            <span class="slug-prefix" aria-hidden="true">go/</span>
+            <input id="slug" name="slug" type="text" autocomplete="off" spellcheck="false"
+                   required maxlength="64" pattern="[a-z0-9][a-z0-9-]*"
+                   placeholder="design-system" aria-describedby="slug-help slug-error">
+          </div>
+          <p id="slug-help" class="help">Lowercase letters, digits and hyphens.</p>
+          <p id="slug-error" class="error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="url">Points to</label>
+          <input id="url" name="url" type="url" required maxlength="2048"
+                 placeholder="https://" aria-describedby="url-error">
+          <p id="url-error" class="error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="description">Description <span class="optional">(optional)</span></label>
+          <input id="description" name="description" type="text" maxlength="200"
+                 placeholder="What people will find there">
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="button">Create shortcut</button>
+          <p id="form-status" class="status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="list-heading" class="panel">
+      <div class="list-header">
+        <h2 id="list-heading">Existing shortcuts</h2>
+        <label class="search">
+          <span class="visually-hidden">Search shortcuts</span>
+          <input id="search" type="search" placeholder="Search by name, URL or description" autocomplete="off">
+        </label>
+      </div>
+      <div id="list-status" class="status" role="status" aria-live="polite"></div>
+      <table id="links" class="links">
+        <caption class="visually-hidden">All shortcuts</caption>
+        <thead>
+          <tr>
+            <th scope="col">Name</th>
+            <th scope="col">Points to</th>
+            <th scope="col" class="num">Visits</th>
+            <th scope="col"><span class="visually-hidden">Actions</span></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+  </main>
+  <script src="/assets/app.js" type="module"></script>
+</body>
+</html>
